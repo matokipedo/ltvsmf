@@ -3,159 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="app-version" content="1.1.0">
+<meta name="app-version" content="1.1.1">
 <title>Let Them Village · funders</title>
 <meta name="description" content="Funders for the Let Them Cultural Village build at Domboshava, Zimbabwe: capital stack, ticket sizes and the full list.">
-<meta name="theme-color" content="#121212">
+<meta name="theme-color" content="#15110d">
+<meta name="color-scheme" content="dark light">
+<script>
+/* Appearance: Auto / Light / Dark plus a Warm night tint, applied before first paint (house BO template). */
+(function () {
+  var P = 'ltvf_', r = document.documentElement, mq = matchMedia('(prefers-color-scheme: light)');
+  function get(k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(P + k, v); } catch (e) {} }
+  function apply() {
+    var t = get('theme'); if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t); else r.removeAttribute('data-theme');
+    if (get('warm') === 'on') r.setAttribute('data-warm', ''); else r.removeAttribute('data-warm');
+    var light = t === 'light' || (t !== 'dark' && mq.matches), m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', light ? '#f6f1e8' : '#15110d');
+    document.querySelectorAll('[data-theme-btn]').forEach(function (b) { b.setAttribute('aria-label', 'Appearance: ' + (t === 'light' ? 'Light' : t === 'dark' ? 'Dark' : 'Auto') + '. Activate to change.'); });
+    document.querySelectorAll('[data-warm-btn]').forEach(function (b) { b.setAttribute('aria-checked', get('warm') === 'on' ? 'true' : 'false'); });
+  }
+  apply(); mq.addEventListener && mq.addEventListener('change', apply);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-theme-btn],[data-warm-btn]'); if (!b) return;
+    if (b.hasAttribute('data-theme-btn')) { var t = get('theme'); set('theme', t === 'light' ? 'dark' : t === 'dark' ? 'auto' : 'light'); } else set('warm', get('warm') === 'on' ? 'off' : 'on');
+    apply();
+  });
+  document.addEventListener('DOMContentLoaded', apply);
+})();
+</script>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <!--
   Shared page for contributors. <html data-public> hides the internal notes (Straight talk, readiness,
   flags and list provenance). Remove data-public to show everything, as in the private dashboard.
 -->
-<script src="data.js?v=1.1.0"></script>
+<script src="data.js?v=1.1.1"></script>
 <script src="vendor/d3-7.9.0.min.js"></script>
 <style>
-:root{--color-fg:#f1f1f1;--color-bg:#121212;--color-panel:#1d1d1d;--color-fg-muted:#b5b5b5;--color-border-line:#333;--font-anthropic-serif:Georgia,'Iowan Old Style','Times New Roman',serif;color-scheme:dark light}
-@media (prefers-color-scheme:light){:root{--color-fg:#121212;--color-bg:#ffffff;--color-panel:#f5f5f3;--color-fg-muted:#555;--color-border-line:#dedede}}
-html,body{margin:0;background:var(--color-bg)}body{font:400 16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--color-fg)}
-.page{max-width:1120px;margin:0 auto;padding:0 18px 28px}
+/* House back-office template (triberabo / mdfbo): same tokens, header, underlined tabs, tiles, cards and footer.
+   Let Them Village colours: thatch ochre + terracotta on dark earth. Everything sizes fluidly: no fixed widths. */
+:root{color-scheme:dark light;--bg:#15110d;--panel:#1d1813;--card:#262019;--line:#3a3027;--text:#f3ece2;--muted:#b3a593;--acc:#d9822b;--acc-text:#eda25a;--onacc:#1e1206;--ok:#6cbf7d;--bad:#e0705a;--banner-bg:#2e2214;--banner-fg:#f0c88a;
+  --a-her:#e0a04a;--a-ent:#c4552d;--a-pro:#4aa3c7;--a-both:#6cbf7d;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:Georgia,'Iowan Old Style','Times New Roman',serif}
+@media (prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#f6f1e8;--panel:#eee6d8;--card:#fffaf2;--line:#dfd2bd;--text:#2a1f14;--muted:#6b5b48;--acc-text:#8a4a0d;--ok:#2c7a45;--bad:#b3452f;--banner-bg:#f7e3c6;--banner-fg:#5c3208;--a-her:#c98a2e;--a-ent:#b3452f;--a-pro:#2f7fa3;--a-both:#2c7a45}}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f1e8;--panel:#eee6d8;--card:#fffaf2;--line:#dfd2bd;--text:#2a1f14;--muted:#6b5b48;--acc-text:#8a4a0d;--ok:#2c7a45;--bad:#b3452f;--banner-bg:#f7e3c6;--banner-fg:#5c3208;--a-her:#c98a2e;--a-ent:#b3452f;--a-pro:#2f7fa3;--a-both:#2c7a45}
+:root[data-theme=dark]{color-scheme:dark}
+html[data-warm]::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;background:rgba(255,150,50,.16);mix-blend-mode:multiply}
+@media print{html[data-warm]::after{display:none}}
 html[data-public] .internal{display:none!important}
 *{box-sizing:border-box}
-.lt{--pf:var(--color-fg);--pb:var(--color-bg);--pp:var(--color-panel);--pm:var(--color-fg-muted);--pl:var(--color-border-line);--y:#f2b705;--r:#d1202f;--b:#1f4f9a;--g:#13965a;--k:var(--pf);display:grid;gap:20px;background:var(--pb);color:var(--pf);padding:0 0 8px}
-.lt.th-light{--pf:#121212;--pb:#ffffff;--pp:#f5f5f3;--pm:#555;--pl:#dedede}
-.lt.th-dark{--pf:#f1f1f1;--pb:#121212;--pp:#1d1d1d;--pm:#b5b5b5;--pl:#333}
-.lt.th-warm{--pf:#2b1d12;--pb:#f7ecd8;--pp:#efdfc3;--pm:#6b5642;--pl:#dcc7a4}
-.lt-top{position:sticky;top:0;z-index:5;background:var(--pb);border-bottom:3px solid var(--k);display:grid;gap:8px;padding:10px 0 0}
-.lt-brand{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-.lt-brand b{font-size:17px}
-.lt-themes{display:inline-flex;border:2px solid var(--k)}
-.lt-themes button{font:inherit;font-size:13px;min-height:36px;padding:4px 10px;border:0;background:var(--pb);color:var(--pf);cursor:pointer}
-.lt-themes button[aria-pressed=true]{background:var(--k);color:var(--pb)}
-.lt-tabs{display:flex;gap:4px 18px;overflow-x:auto;scrollbar-width:none}
-.lt-tabs button{font:inherit;font-size:15px;min-height:44px;padding:8px 2px;border:0;border-bottom:4px solid transparent;background:none;color:var(--pm);cursor:pointer;white-space:nowrap;flex:none}
-.lt-tabs button[aria-selected=true]{color:var(--pf);border-bottom-color:var(--r);font-weight:600}
-.lt-tabs button:focus-visible,.lt-themes button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
-.lt-badge{display:inline-block;min-width:1.6em;padding:0 5px;margin-left:5px;background:var(--r);color:#fff;font-size:12px;border-radius:9px;text-align:center}
-.lt-talk{border:3px solid var(--k);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.lt-talk>div{padding:16px;display:grid;gap:8px;align-content:start}
-.lt-talk>div+div{border-left:3px solid var(--k)}
-.lt-talk h3{margin:0;font-size:17px}
-.lt-talk ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:15px}
-.lt-health{display:grid;gap:0;border:3px solid var(--k)}
-.lt-hrow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 14px;border-bottom:2px solid var(--pl);font-size:15px;align-items:baseline}
-.lt-hrow:last-child{border-bottom:0}
-.lt-st{font-size:12px;font-weight:700;padding:2px 8px;border:2px solid var(--k);text-align:center;color:#111}
-.lt-st.red{background:var(--r);color:#fff}.lt-st.amb{background:var(--y)}.lt-st.grn{background:var(--g);color:#fff}
-.lt-top5{display:grid;border-top:3px solid var(--k)}
-.lt-t5{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;padding:9px 2px;border-bottom:2px solid var(--pl);align-items:baseline}
-.lt-t5 button{font:inherit;background:none;border:0;padding:0;color:var(--pf);text-align:left;cursor:pointer;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;min-height:28px}
-.lt-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
-.lt-reg{display:grid;gap:8px}
-.lt-rrow{display:grid;grid-template-columns:9em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:15px}
-.lt-rbar{height:26px;border:2px solid var(--k);display:flex;background:var(--pb)}
-.lt-rbar span{height:100%;border-right:2px solid var(--k)}
-.lt-rrow b{text-align:right;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--text);font:400 clamp(14px,.35vw + 13px,15.5px)/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}a{color:var(--acc-text)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.tbtn{display:inline-flex;align-items:center;gap:6px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:6px 11px;font:600 12px/1 var(--sans);cursor:pointer}
+.tbtn:hover{border-color:var(--acc)}.tbtn .tl,.tbtn .td{display:none}
+html[data-theme=light] .tbtn .ta,html[data-theme=dark] .tbtn .ta{display:none}html[data-theme=light] .tbtn .tl{display:inline}html[data-theme=dark] .tbtn .td{display:inline}
+.tbtn[aria-checked=true]{background:#f2a65a;border-color:#f2a65a;color:#2a1a08}
+.hdr{display:flex;align-items:center;gap:10px 14px;padding:12px clamp(12px,3vw,20px);border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.hdr img{height:30px;border-radius:7px}.hdr b{font-weight:900;letter-spacing:.05em;font-size:clamp(15px,2.4vw,18px)}.hdr .tag{color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px}.hdr .sp{flex:1}
+nav{display:flex;gap:4px;padding:10px clamp(12px,3vw,20px) 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+nav button{background:none;border:0;padding:10px 14px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+nav button[aria-selected=true]{color:var(--text);border-color:var(--acc);font-weight:600}
+nav .n{background:var(--acc);color:var(--onacc);border-radius:99px;font-size:11px;font-weight:700;padding:0 6px;margin-left:6px}
+main{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,22px) clamp(12px,3vw,20px) 40px}
+.vfoot{text-align:center;color:var(--muted);font-size:12px;padding:24px 12px 32px}
+.lt{display:block;min-width:0}
 .lt-tab[hidden]{display:none}
-.lt-ver{font-size:13px;color:var(--pm);border-top:2px solid var(--pl);padding-top:10px;display:flex;flex-wrap:wrap;gap:4px 14px}
-.lt-band{height:22px;border:3px solid var(--k);background:repeating-linear-gradient(90deg,var(--y) 0 46px,var(--k) 46px 52px,var(--r) 52px 98px,var(--k) 98px 104px,#fff 104px 128px,var(--k) 128px 134px,var(--b) 134px 180px,var(--k) 180px 186px,var(--g) 186px 232px,var(--k) 232px 238px)}
-.lt-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 0;text-wrap:balance}
-.lt-lede{font-size:17px;max-width:68ch;margin:0}
-.lt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:3px solid var(--k)}
-.lt-kpi{padding:12px 16px;border-right:3px solid var(--k);display:grid;gap:2px}
-.lt-kpi:last-child{border-right:0}
-.lt-kpi:nth-child(1){background:var(--y);color:#111}
-.lt-kpi:nth-child(2){background:var(--pb)}
-.lt-kpi:nth-child(3){background:var(--b);color:#fff}
-.lt-kpi:nth-child(4){background:var(--r);color:#fff}
-.lt-big{font-family:var(--font-anthropic-serif);font-size:clamp(28px,4vw,40px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lt-cap{font-size:13px;line-height:1.35}
-.lt-sec{display:grid;gap:14px}
-.lt-h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(24px,3vw,30px);line-height:1.1;margin:0}
-.lt-note{color:var(--pm);font-size:14px;margin:0;max-width:75ch}
-.lt-ctrls{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.lt-ctrls label{font-size:14px;display:flex;gap:8px;align-items:center}
-.lt-range{width:min(340px,100%);accent-color:var(--r);height:44px}
-.lt-seg{display:inline-flex;border:2px solid var(--k)}
-.lt-seg label{padding:8px 12px;cursor:pointer;min-height:40px}
+.lt-sec{display:grid;gap:14px;min-width:0}
+.lt-tab>.lt-sec+.lt-sec,.lt-tab>*+*{margin-top:18px}
+.lt-title{font:700 clamp(22px,3.6vw,34px)/1.15 var(--serif);margin:0;text-wrap:balance}
+.lt-lede{color:var(--muted);max-width:70ch;margin:0}
+.lt-h2{font-size:15px;font-weight:700;margin:4px 0 0}
+.lt-note{color:var(--muted);font-size:13px;margin:0;max-width:78ch}
+.card,.lt-lane,.lt-warn,.lt-cf,.lt-health,.lt-talk{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+/* key-number tiles (BO .kt) */
+.lt-kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.lt-kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.lt-kpi .lt-cap:first-child{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lt-big{font-size:clamp(24px,3.2vw,30px);font-weight:800;font-variant-numeric:tabular-nums;margin:2px 0 4px;white-space:nowrap}
+.lt-cap{font-size:12px;color:var(--muted);line-height:1.35}
+.lt-talk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0}
+.lt-talk>div{padding:16px;display:grid;gap:8px;align-content:start}
+.lt-talk>div+div{border-left:1px solid var(--line)}
+.lt-talk h3,.lt-warn h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.lt-talk ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.lt-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.lt-health{display:grid}
+.lt-hrow{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);align-items:baseline}
+.lt-hrow:last-child{border-bottom:0}
+.lt-st,.lt-pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:11px;border:1px solid var(--line);color:var(--muted);text-align:center;white-space:nowrap}
+.lt-st.red{color:var(--bad);border-color:var(--bad)}.lt-st.amb{color:var(--acc-text);border-color:var(--acc)}.lt-st.grn{color:var(--ok);border-color:var(--ok)}
+.lt-pill{color:var(--text);border-width:1px;border-left-width:6px}
+.lt-top5{display:grid}
+.lt-t5{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.lt-t5 button{background:none;border:0;padding:0;color:var(--text);text-align:left;cursor:pointer;font-weight:600;text-decoration:underline dotted;text-underline-offset:3px}
+.lt-t5 button:hover{color:var(--acc-text)}
+.lt-rk{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.lt-ctrls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.lt-ctrls label{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lt-ctrls b{color:var(--text)}
+.lt-range{width:min(320px,70vw);accent-color:var(--acc)}
+.lt-seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lt-seg label{padding:6px 12px;cursor:pointer;font-size:13px;color:var(--muted)}
 .lt-seg input{position:absolute;opacity:0}
-.lt-seg label:has(input:checked){background:var(--k);color:var(--pb)}
-.lt-seg label:has(input:focus-visible){outline:2px solid var(--b);outline-offset:2px}
-.lt-lane{border:3px solid var(--k);padding:16px;display:grid;gap:10px;background:var(--pp)}
-.lt-lane h3{margin:0;font-size:18px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
-.lt-lane h3 span{font-size:14px;font-weight:400;color:var(--pm)}
-.lt-bar{position:relative;height:46px;border:3px solid var(--k);display:flex;overflow:hidden;background:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,var(--k) 14%,transparent) 8px 10px)}
-.lt-tgt{position:absolute;top:-3px;bottom:-3px;width:5px;margin-left:-2px;background:var(--k);box-shadow:0 0 0 2px var(--pb)}
-.lt-sgm{flex:none;height:100%;border-right:2px solid var(--k);display:flex;align-items:center;padding:0 6px;font-size:13px;white-space:nowrap;overflow:hidden;color:#111}
-.lt-sgm.rep{background:repeating-linear-gradient(45deg,var(--r) 0 10px,#e9606b 10px 20px);color:#fff}
-.lt-sum{font-size:15px;font-variant-numeric:tabular-nums}
-.lt-sum b{white-space:nowrap}
-.lt-chips{display:flex;flex-wrap:wrap;gap:8px}
-.lt-chip{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border:2px solid var(--k);background:var(--pb);color:var(--pf);cursor:pointer;display:inline-flex;gap:8px;align-items:center;text-align:left}
-.lt-chip[aria-pressed=true]{background:var(--k);color:var(--pb)}
-.lt-chip i{width:12px;height:12px;border:2px solid currentColor;display:inline-block;flex:none}
-.lt-chip:focus-visible,.lt-row summary:focus-visible{outline:3px solid var(--b);outline-offset:2px}
-.lt-warns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
-.lt-warn{border:3px solid var(--k);padding:16px;display:grid;gap:6px;align-content:start}
-.lt-warn h3{margin:0;font-size:17px}
-.lt-warn p{margin:0;font-size:15px}
-.lt-warn:nth-child(1){border-top:12px solid var(--y)}
-.lt-warn:nth-child(2){border-top:12px solid var(--b)}
-.lt-warn:nth-child(3){border-top:12px solid var(--r)}
-.lt-fig{position:relative;min-height:300px}
-.lt-fig svg{display:block;width:100%}
-.lt-fig text{font-size:13px;fill:var(--pf)}
-.lt-fig .ax text{fill:var(--pm);font-size:12px}
-.lt-fig .ax line,.lt-fig .ax path{stroke:var(--pl)}
-.lt-tip{position:absolute;pointer-events:none;background:var(--pb);border:1px solid var(--pl);box-shadow:0 4px 14px rgba(0,0,0,.25);padding:8px 10px;font-size:13px;max-width:260px;z-index:2}
-.lt-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
-.lt-legend span{display:inline-flex;gap:6px;align-items:center}
-.lt-legend i{width:14px;height:14px;border:2px solid var(--k);display:inline-block}
+.lt-seg label:has(input:checked){background:var(--acc);color:var(--onacc);font-weight:700}
+.lt-lane{padding:16px;display:grid;gap:10px;min-width:0}
+.lt-lane h3{margin:0;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.lt-lane h3 span{font-size:12px;font-weight:400;color:var(--muted)}
+.lt-bar{position:relative;height:clamp(30px,5vw,40px);border-radius:8px;display:flex;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.lt-tgt{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--text)}
+.lt-sgm{flex:none;height:100%;border-right:1px solid var(--bg);display:flex;align-items:center;padding:0 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1e1206;font-weight:600}
+.lt-sgm.rep{background:repeating-linear-gradient(45deg,var(--a-ent) 0 10px,color-mix(in srgb,var(--a-ent) 70%,#fff) 10px 20px);color:#fff}
+.lt-sum{font-variant-numeric:tabular-nums}.lt-sum b{white-space:nowrap}
+.lt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.lt-chip{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;text-align:left}
+.lt-chip[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--card))}
+.lt-chip i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.lt-warns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.lt-warn{padding:16px;display:grid;gap:6px;align-content:start;border-top:3px solid var(--acc)}
+.lt-warn p{margin:0}
+.lt-fig{position:relative;min-height:240px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+.lt-fig svg{display:block;width:100%;height:auto}
+.lt-fig text{font-size:12px;fill:var(--text)}
+.lt-fig .ax text{fill:var(--muted);font-size:11px}
+.lt-fig .ax line,.lt-fig .ax path{stroke:var(--line)}
+.lt-tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:6px 10px;font-size:12px;max-width:min(260px,80vw);z-index:2}
+.lt-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.lt-legend span{display:inline-flex;gap:5px;align-items:center}
+.lt-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .lt-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
-.lt-filters label{display:grid;gap:4px;font-size:13px}
-.lt-in{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--k);background:var(--pb);color:var(--pf);width:min(260px,100%)}
-.lt-list{display:grid;border-top:3px solid var(--k)}
-.lt-row{border-bottom:2px solid var(--pl)}
-.lt-row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.4em minmax(0,2.2fr) minmax(0,1.6fr) 6.5em minmax(0,1.4fr);gap:12px;align-items:center;padding:12px 4px;min-height:44px}
+.lt-filters label{display:grid;gap:4px;font-size:12px;color:var(--muted);flex:1 1 150px;min-width:0}
+.lt-in{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;color:var(--text)}.lt-in:focus{border-color:var(--acc);outline:0}
+.lt-list{display:grid;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.lt-row{border-bottom:1px solid var(--line)}.lt-row:last-child{border-bottom:0}
+.lt-row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2em minmax(0,2.2fr) minmax(0,1.6fr) 6.5em minmax(0,1.4fr);gap:12px;align-items:center;padding:10px 0}
 .lt-row summary::-webkit-details-marker{display:none}
-.lt-rk{font-family:var(--font-anthropic-serif);font-size:24px;font-variant-numeric:tabular-nums;text-align:right}
+.lt-row summary:hover .lt-nm{color:var(--acc-text)}
 .lt-nm{font-weight:600;line-height:1.3}
-.lt-rg{font-size:13px;color:var(--pm)}
-.lt-tk{font-size:14px;line-height:1.35}
+.lt-rg{font-size:12px;color:var(--muted)}
+.lt-tk{font-size:13px;line-height:1.35;min-width:0}
 .lt-dots{display:flex;gap:3px}
-.lt-dots i{width:13px;height:13px;border:2px solid var(--k)}
-.lt-dots i.on{background:var(--k)}
-.lt-dl{font-size:13px;line-height:1.35}
-.lt-pill{display:inline-block;font-size:12px;padding:1px 7px;border:2px solid var(--k);margin-bottom:3px;color:#111}
-.lt-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 20px;padding:4px 4px 16px 3.2em;font-size:15px}
+.lt-dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--muted)}
+.lt-dots i.on{background:var(--acc);border-color:var(--acc)}
+.lt-dl{font-size:12px;line-height:1.35;min-width:0}
+.lt-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 20px;padding:2px 0 14px 2.6em}
 .lt-body p{margin:0}
-.lt-flag{grid-column:1/-1;border-left:6px solid var(--r);padding:6px 10px;background:color-mix(in srgb,var(--r) 10%,transparent)}
-.lt-meta{grid-column:1/-1;font-size:13px;color:var(--pm)}
-.lt-meta a{color:var(--pf);overflow-wrap:anywhere}
+.lt-flag{grid-column:1/-1;border-left:4px solid var(--bad);padding:6px 10px;background:color-mix(in srgb,var(--bad) 10%,transparent);border-radius:0 8px 8px 0}
+.lt-meta{grid-column:1/-1;font-size:12px;color:var(--muted)}.lt-meta a{overflow-wrap:anywhere}
 .lt-flags{display:grid;gap:10px}
-.lt-cf{border:3px solid var(--k);padding:12px 14px;display:grid;gap:4px}
-.lt-cf.hot{border-color:var(--r);border-width:4px}
-.lt-cf b{font-size:16px}
-.lt-foot{font-size:14px}
-.lt-foot summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
-@media (max-width:700px){.lt-row summary{grid-template-columns:2em minmax(0,1fr) auto}.lt-row .lt-tk,.lt-row .lt-dl{grid-column:2/-1}.lt-body{padding-left:4px}.lt-kpi{border-right:0;border-bottom:3px solid var(--k)}.lt-kpi:last-child{border-bottom:0}.lt-talk>div+div{border-left:0;border-top:3px solid var(--k)}.lt-hrow{grid-template-columns:1fr}.lt-rrow{grid-template-columns:7em minmax(0,1fr) 2em}}
-@media print{.lt-ctrls,.lt-filters,.lt-themes,.lt-tabs{display:none}.lt-top{position:static}.lt-tab{break-before:page}}
+.lt-cf{padding:12px 14px;display:grid;gap:4px}.lt-cf.hot{border-color:var(--bad)}
+.lt-reg{display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.lt-rrow{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 2.5em;gap:10px;align-items:center}
+.lt-rbar{height:10px;background:var(--card);border-radius:5px;overflow:hidden;display:flex}
+.lt-rbar span{height:100%}
+.lt-rrow b{text-align:right;font-variant-numeric:tabular-nums}
+.lt-foot summary{cursor:pointer;font-weight:600}
+@media (max-width:700px){.lt-row summary{grid-template-columns:1.6em minmax(0,1fr) auto}.lt-row .lt-tk,.lt-row .lt-dl{grid-column:2/-1}.lt-body{padding-left:0}.lt-talk>div+div{border-left:0;border-top:1px solid var(--line)}.lt-hrow{grid-template-columns:1fr}}
+@media print{nav,.hdr .tbtn,.lt-ctrls,.lt-filters{display:none}.hdr{position:static}.lt-tab{break-before:page}}
+[hidden]{display:none!important}
 </style>
 </head>
-<body><div class="page">
+<body>
+<header class="hdr"><img src="icon.svg" alt=""><b>LET THEM VILLAGE</b><span class="tag">funders v1.1.1</span><span class="sp"></span>
+<button class="tbtn" data-theme-btn type="button" title="Appearance: Auto / Light / Dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="ta">Auto</span><span class="tl">Light</span><span class="td">Dark</span></button><button class="tbtn" data-warm-btn type="button" role="switch" aria-checked="false" title="Warm night tint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Warm</span></button></header>
+<nav role="tablist" aria-label="Sections">
+  <button type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+  <button type="button" role="tab" data-tab="stack" aria-selected="false">Capital stack</button>
+  <button type="button" role="tab" data-tab="funders" aria-selected="false">Funders</button>
+  <button type="button" role="tab" data-tab="regions" aria-selected="false">Regions</button>
+  <button type="button" role="tab" data-tab="flags" aria-selected="false" class="internal">Flags<span class="n" data-draw="flagcount">—</span></button>
+</nav>
+<main>
 <div class="lt" id="lt-app">
-  <div class="lt-top" id="lt-header">
-    <div class="lt-band" aria-hidden="true"></div>
-    <div class="lt-brand"><b>Let Them Village · funders</b>
-      <div class="lt-themes" role="group" aria-label="Theme"><button type="button" data-th="auto" aria-pressed="true">Auto</button><button type="button" data-th="light" aria-pressed="false">Light</button><button type="button" data-th="dark" aria-pressed="false">Dark</button><button type="button" data-th="warm" aria-pressed="false">Warm</button></div>
-    </div>
-    <nav class="lt-tabs" role="tablist" aria-label="Sections">
-      <button type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button>
-      <button type="button" role="tab" data-tab="stack" aria-selected="false">Capital stack</button>
-      <button type="button" role="tab" data-tab="funders" aria-selected="false">Funders</button>
-      <button type="button" role="tab" data-tab="regions" aria-selected="false">Regions</button>
-      <button type="button" role="tab" data-tab="flags" aria-selected="false" class="internal">Flags<span class="lt-badge" data-draw="flagcount">—</span></button>
-    </nav>
-  </div>
 
   <section class="lt-tab lt-sec" id="overview">
     <h1 class="lt-title">No one will grant the whole US$1.2M. Plan on loans for the huts and stacked grants for the heritage side.</h1>
@@ -191,7 +207,6 @@ html[data-public] .internal{display:none!important}
           <div class="lt-hrow"><span class="lt-st red">Risk</span><span>A "US$100M a year, send bank details" offer: treat as a scam until proven otherwise.</span></div>
         </div></div>
     </div>
-    <footer class="lt-ver"><span>Let Them Village funders · v1.1.0</span><span>Data merged Nov 28, 2026 from lists A, B and C</span><span>ABO template</span></footer>
   </section>
 
   <section class="lt-tab lt-sec" id="stack" hidden>
@@ -206,13 +221,12 @@ html[data-public] .internal{display:none!important}
     </div>
     <div data-draw="stack" style="display:grid;gap:14px;min-height:320px"></div>
     <p class="lt-note">Ceilings are each funder's stated maximum, not a likely award. Funders with no stated amount are listed but add nothing. Prince Claus euros are counted roughly 1:1.</p>
-    <footer class="lt-ver"><span>Let Them Village funders · v1.1.0</span><span>Data merged Nov 28, 2026 from lists A, B and C</span><span>ABO template</span></footer>
   </section>
 
   <section class="lt-tab lt-sec" id="funders" hidden>
     <div class="lt-sec" id="lt-tickets">
       <h2 class="lt-h2">Ticket sizes: most grants sit under US$100K</h2>
-      <div class="lt-legend" aria-hidden="true"><span><i style="background:var(--y)"></i>Heritage trust</span><span><i style="background:var(--r)"></i>Hospitality enterprise</span><span><i style="background:var(--b)"></i>Programmes</span><span><i style="background:var(--g)"></i>Both arms</span></div>
+      <div class="lt-legend" aria-hidden="true"><span><i style="background:var(--a-her)"></i>Heritage trust</span><span><i style="background:var(--a-ent)"></i>Hospitality enterprise</span><span><i style="background:var(--a-pro)"></i>Programmes</span><span><i style="background:var(--a-both)"></i>Both arms</span></div>
       <div class="lt-fig" data-draw="tickets"></div>
       <p class="lt-note">Log scale, from each funder's floor to its ceiling. A single dot means only a ceiling or a fixed amount was given. Funders with no figure are left out.</p>
     </div>
@@ -227,16 +241,14 @@ html[data-public] .internal{display:none!important}
       <p class="lt-note"><b data-draw="shown">—</b> Tap a row for pros, cons and the link. Strings run from one square (unrestricted) to five (heavy conditions or government channels).</p>
       <div class="lt-list" data-draw="list" style="min-height:200px"></div>
     </div>
-    <footer class="lt-ver"><span>Let Them Village funders · v1.1.0</span><span>Data merged Nov 28, 2026 from lists A, B and C</span><span>ABO template</span></footer>
   </section>
 
   <section class="lt-tab lt-sec" id="regions" hidden>
     <h2 class="lt-h2">Where the money comes from</h2>
     <p class="lt-note">Funders grouped by where they fund, coloured by which arm they'd pay for. Zimbabwe-based offices (embassies, UNDP, the Culture Fund) are the quickest to reach in person from Harare.</p>
     <div class="lt-reg" data-draw="regions" style="min-height:160px"></div>
-    <div class="lt-legend" aria-hidden="true"><span><i style="background:var(--y)"></i>Heritage trust</span><span><i style="background:var(--r)"></i>Hospitality enterprise</span><span><i style="background:var(--b)"></i>Programmes</span><span><i style="background:var(--g)"></i>Both arms</span></div>
+    <div class="lt-legend" aria-hidden="true"><span><i style="background:var(--a-her)"></i>Heritage trust</span><span><i style="background:var(--a-ent)"></i>Hospitality enterprise</span><span><i style="background:var(--a-pro)"></i>Programmes</span><span><i style="background:var(--a-both)"></i>Both arms</span></div>
     <p class="lt-note">A map isn't useful here: most funders are global or pan-African rather than tied to a place.</p>
-    <footer class="lt-ver"><span>Let Them Village funders · v1.1.0</span><span>Data merged Nov 28, 2026 from lists A, B and C</span><span>ABO template</span></footer>
   </section>
 
   <section class="lt-tab lt-sec internal" id="flags" hidden>
@@ -257,10 +269,10 @@ html[data-public] .internal{display:none!important}
       <summary>How this list was merged</summary>
       <p>List A ranked 8 cultural funders and proposed the two-arm stack. List B ranked 12 village and development funders with a long source list. List C repeated B with links checked on Nov 28, 2026, added the Global Fund for Community Foundations, and a later block added AFD, the World Bank, the Aga Khan Trust, U.S. Public Diplomacy grants and the National Arts Council. Duplicates were merged into one row each, keeping every figure and noting where they differ. The fit rank weighs how well each funder matches a cultural village with youth programmes in Domboshava and how much of the US$1.2M it could realistically cover. Links marked "not re-checked" were not tested for this dashboard. List B's numbered citations do not line up with its source list, so treat its bracketed references as unreliable.</p>
     </details>
-    <footer class="lt-ver"><span>Let Them Village funders · v1.1.0</span><span>Data merged Nov 28, 2026 from lists A, B and C</span><span>ABO template</span></footer>
   </section>
 </div>
-</div>
+</main>
+<footer class="vfoot">Let Them Village funders v1.1.1 · data merged Nov 28, 2026 · Let Them Cultural Village, Domboshava</footer>
 
 <script>
 (() => {
@@ -281,8 +293,8 @@ dash.calc('gated', { inputs: ['funders'], fn: (funders) => funders.filter((r) =>
 dash.calc('flagged', { inputs: ['funders'], fn: (funders) => funders.filter((r) => r.flag).length });
 dash.calc('byscope', { inputs: ['funders'], fn: (funders) => ['Zimbabwe', 'Sub-Saharan Africa', 'Pan-African', 'Global'].map((scope) => { const rs = funders.filter((r) => r.scope === scope); return { scope, total: rs.length, heritage: rs.filter((r) => r.arm === 'Heritage trust').length, enterprise: rs.filter((r) => r.arm === 'Hospitality enterprise').length, programmes: rs.filter((r) => r.arm === 'Programmes').length, both: rs.filter((r) => r.arm === 'Both arms').length }; }) });
 
-const ARMC = { 'Heritage trust': 'var(--y)', 'Hospitality enterprise': 'var(--r)', 'Programmes': 'var(--b)', 'Both arms': 'var(--g)' };
-const ARMT = { 'Heritage trust': '#111', 'Hospitality enterprise': '#fff', 'Programmes': '#fff', 'Both arms': '#fff' };
+const ARMC = { 'Heritage trust': 'var(--a-her)', 'Hospitality enterprise': 'var(--a-ent)', 'Programmes': 'var(--a-pro)', 'Both arms': 'var(--a-both)' };
+const ARMT = { 'Heritage trust': '#1e1206', 'Hospitality enterprise': '#fff', 'Programmes': '#fff', 'Both arms': '#1e1206' };
 const money = (v) => v == null ? '' : (v >= 1e6 ? '$' + d3.format('.2~f')(v / 1e6) + 'M' : v >= 1000 ? '$' + d3.format('.3~s')(v).replace('k', 'K') : '$' + v);
 const short = (n) => n.split(' (')[0].replace('U.S. Ambassadors Fund for Cultural Preservation', 'U.S. AFCP').replace('Afreximbank Creative Africa Nexus', 'CANEX');
 const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -330,7 +342,7 @@ dash.draw('stack', (el) => {
     const chips = mk('div', 'lt-chips');
     L.pool.slice().sort((a, b) => a.rank - b.rank).forEach((r) => {
       const c = mk('button', 'lt-chip'); c.type = 'button'; c.setAttribute('aria-pressed', st.selected.has(r.id) ? 'true' : 'false');
-      const sw = mk('i'); sw.style.background = r.repayable ? 'var(--r)' : ARMC[r.arm]; c.append(sw, short(r.name));
+      const sw = mk('i'); sw.style.background = r.repayable ? 'var(--a-ent)' : ARMC[r.arm]; c.append(sw, short(r.name));
       c.addEventListener('click', () => { st.selected.has(r.id) ? st.selected.delete(r.id) : st.selected.add(r.id); dash.draw('stack'); });
       chips.append(c);
     });
@@ -341,7 +353,7 @@ dash.draw('stack', (el) => {
 dash.draw('tickets', (el) => {
   if (el.closest('[hidden]')) return;
   const rows = dash.data('funders').data.filter((r) => r.max != null || r.min != null).map((r) => ({ ...r, lo: r.min != null ? +r.min : +r.max, hi: r.max != null ? +r.max : +r.min })).sort((a, b) => b.hi - a.hi || b.lo - a.lo);
-  const W = el.clientWidth || 600, narrow = W < 520, rh = 30, ml = narrow ? 118 : 200, mr = 56, mt = 8, mb = 30, H = mt + mb + rows.length * rh;
+  const W = Math.max(280, (el.clientWidth || 600) - 16), narrow = W < 520, rh = 30, ml = narrow ? 118 : 200, mr = 56, mt = 8, mb = 30, H = mt + mb + rows.length * rh;
   el.style.minHeight = H + 'px';
   const x = d3.scaleLog().domain([1000, 600000]).range([ml, W - mr]).clamp(true);
   const svg = d3.create('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Grant ticket ranges by funder, log scale from $1K to $600K');
@@ -349,9 +361,8 @@ dash.draw('tickets', (el) => {
   const tip = mk('div', 'lt-tip'); tip.hidden = true;
   const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (d, i) => `translate(0,${mt + i * rh + rh / 2})`);
   g.append('text').attr('x', ml - 10).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => { const n = short(d.name), k = narrow ? 15 : 25; return n.length > k ? n.slice(0, k - 1) + '…' : n; });
-  g.append('line').attr('x1', (d) => x(d.lo)).attr('x2', (d) => x(d.hi)).attr('stroke', 'var(--pf)').attr('stroke-width', 10);
-  g.append('line').attr('x1', (d) => x(d.lo)).attr('x2', (d) => x(d.hi)).attr('stroke', (d) => ARMC[d.arm]).attr('stroke-width', 5);
-  g.append('circle').attr('cx', (d) => x(d.hi)).attr('r', 7).attr('fill', (d) => ARMC[d.arm]).attr('stroke', 'var(--pf)').attr('stroke-width', 2.5);
+    g.append('line').attr('x1', (d) => x(d.lo)).attr('x2', (d) => x(d.hi)).attr('stroke', (d) => ARMC[d.arm]).attr('stroke-width', 6).attr('stroke-linecap', 'round');
+  g.append('circle').attr('cx', (d) => x(d.hi)).attr('r', 7).attr('fill', (d) => ARMC[d.arm]).attr('stroke', 'var(--bg)').attr('stroke-width', 2);
   g.append('text').attr('x', (d) => x(d.hi) + 12).attr('dy', '0.35em').text((d) => money(d.hi));
   g.append('rect').attr('x', 0).attr('y', -rh / 2).attr('width', W).attr('height', rh).attr('fill', 'transparent')
     .on('pointermove', (ev, d) => { tip.hidden = false; tip.replaceChildren(mk('b', null, d.name), mk('div', null, d.ticket), mk('div', null, d.arm + ' · ' + d.kind)); const [px, py] = d3.pointer(ev, el); tip.style.left = Math.max(0, Math.min(px + 12, W - 270)) + 'px'; tip.style.top = (py + 14) + 'px'; })
@@ -380,7 +391,7 @@ dash.draw('list', (el) => {
     const dots = mk('div', 'lt-dots'); dots.setAttribute('aria-label', 'Strings: ' + r.stringsLabel);
     for (let i = 1; i <= 5; i++) dots.append(mk('i', r.strings != null && i <= +r.strings ? 'on' : ''));
     const sl = mk('div'); sl.append(dots, mk('div', 'lt-rg', r.stringsLabel));
-    const dl = mk('div', 'lt-dl'); const pill = mk('span', 'lt-pill', r.arm); pill.style.background = ARMC[r.arm]; pill.style.color = ARMT[r.arm];
+    const dl = mk('div', 'lt-dl'); const pill = mk('span', 'lt-pill', r.arm); pill.style.borderLeftColor = ARMC[r.arm];
     dl.append(pill, mk('div', null, r.deadline));
     sm.append(mk('div', 'lt-rk', String(r.rank)), nm, tk, sl, dl);
     const body = mk('div', 'lt-body');
@@ -407,7 +418,7 @@ dash.draw('top5', (el) => {
     const b = mk('button', null, short(r.name)); b.type = 'button';
     b.addEventListener('click', () => { openTab('funders'); const d = document.getElementById('lt-f-' + r.id); if (d) { d.open = true; d.scrollIntoView({ block: 'center' }); } });
     const nm = mk('div'); nm.append(b, document.createElement('br'), mk('span', 'lt-rg', r.ticket.length > 34 ? r.ticket.split(' (')[0] : r.ticket));
-    const pill = mk('span', 'lt-pill', r.arm); pill.style.background = ARMC[r.arm]; pill.style.color = ARMT[r.arm];
+    const pill = mk('span', 'lt-pill', r.arm); pill.style.borderLeftColor = ARMC[r.arm];
     row.append(mk('span', 'lt-rk', String(r.rank)), nm, pill); return row;
   }));
 });
@@ -432,25 +443,14 @@ const TABS = ['overview', 'stack', 'funders', 'regions'].concat(pub ? [] : ['fla
 const openTab = (name) => {
   if (!TABS.includes(name)) name = 'overview';
   document.querySelectorAll('.lt-tab').forEach((s) => { s.hidden = s.id !== name; });
-  document.querySelectorAll('.lt-tabs [data-tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'));
+  document.querySelectorAll('nav [data-tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'));
   dash.setLink(name);
   if (name === 'funders') dash.draw('tickets');
 };
-document.querySelectorAll('.lt-tabs [data-tab]').forEach((b) => b.addEventListener('click', () => openTab(b.dataset.tab)));
-document.querySelectorAll('.lt-tabs [data-tab]').forEach((b) => b.addEventListener('keydown', (e) => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const i = TABS.indexOf(b.dataset.tab) + (e.key === 'ArrowRight' ? 1 : -1); const t = TABS[(i + TABS.length) % TABS.length]; openTab(t); const nb = document.querySelector('.lt-tabs [data-tab="' + t + '"]'); if (nb) nb.focus(); }));
+document.querySelectorAll('nav [data-tab]').forEach((b) => b.addEventListener('click', () => openTab(b.dataset.tab)));
+document.querySelectorAll('nav [data-tab]').forEach((b) => b.addEventListener('keydown', (e) => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const i = TABS.indexOf(b.dataset.tab) + (e.key === 'ArrowRight' ? 1 : -1); const t = TABS[(i + TABS.length) % TABS.length]; openTab(t); const nb = document.querySelector('nav [data-tab="' + t + '"]'); if (nb) nb.focus(); }));
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => dash.draw('tickets'), 150); });
 
-const app = document.querySelector('#lt-app');
-const setTheme = (t) => {
-  ['th-light', 'th-dark', 'th-warm'].forEach((c) => app.classList.remove(c));
-  if (t && t !== 'auto') app.classList.add('th-' + t);
-  document.body.style.background = t && t !== 'auto' ? getComputedStyle(app).getPropertyValue('--pb') : '';
-  document.querySelectorAll('.lt-themes [data-th]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.th === (t || 'auto') ? 'true' : 'false'));
-  try { localStorage.setItem('ltv-theme', t); } catch (e) {}
-};
-let saved = 'auto'; try { saved = localStorage.getItem('ltv-theme') || 'auto'; } catch (e) {}
-setTheme(saved);
-document.querySelectorAll('.lt-themes [data-th]').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.th)));
 let printTab = null;
 window.addEventListener('beforeprint', () => { const cur = document.querySelector('.lt-tab:not([hidden])'); if (!printTab) printTab = cur ? cur.id : 'overview'; document.querySelectorAll('.lt-tab').forEach((s) => { s.hidden = pub && s.id === 'flags'; }); });
 window.addEventListener('afterprint', () => { if (printTab) openTab(printTab); printTab = null; });

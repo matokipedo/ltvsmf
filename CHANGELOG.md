@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.1 (2026-11-28)
+- Same look and structure as the house back office (triberabo / mdfbo): sticky header with icon, name and version tag, Auto / Light / Dark + Warm pills applied before first paint, underlined tabs, key-number tiles, panel cards, one version footer. Everything sizes fluidly (clamp() type, auto-fit grids, the ticket chart redraws to its container on resize); no sideways scroll from 375 px phones to desktop.
+
 ## 1.1.0 (2026-11-28)
 - The home page is now the funder page for contributors (from the private funder dashboard, back-office look): Overview, Capital stack, Funders (ticket-size chart and the full list), Regions. Internal notes (Straight talk, readiness, flags, list provenance) are hidden while `<html data-public>` is set.
 - The public village site moved to `site/` unchanged, ready to come back later.
