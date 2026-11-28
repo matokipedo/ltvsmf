@@ -1,7 +1,8 @@
-# Let Them Cultural Village — public site
+# Let Them Village — funder page and public site
 
-Static site (one `index.html`), hosted free on GitHub Pages from `main` (root).
-The back office is the private repo `matokipedo/ltvsmfbo`; both talk to one Supabase project.
+GitHub Pages serves this repo from `main` (root):
 
-Connect: put the Supabase Project URL and the **publishable** key in `config.js`. Until then the site runs in preview mode and forms are not sent.
-Run locally: `python3 -m http.server 8080` in this folder, then open http://localhost:8080.
+- `index.html` (+ `data.js`, `vendor/`): the funder page for contributors, at https://matokipedo.github.io/ltvsmf/. Funder data comes from `data.js`, generated from `ltvsmfbo/supabase/seed/funders.json`. Remove `data-public` from the `<html>` tag to show the internal notes.
+- `site/`: the public village site (contact form, visits, schools), parked at /ltvsmf/site/ until it becomes the home page again. Its `config.js` holds the Supabase URL and publishable key.
+
+Run locally: `python3 -m http.server 8080` in this folder.
