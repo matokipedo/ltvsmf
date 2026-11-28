@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="app-version" content="1.0.0">
+<title>Let Them Cultural Village · Domboshava, Zimbabwe</title>
+<meta name="description" content="A cultural village at Domboshava, Zimbabwe: 55 traditional huts, an amphitheatre, a restaurant, a music studio and school programmes beside the Domboshava rock art.">
+<meta name="theme-color" content="#15110d">
+<meta name="color-scheme" content="dark light">
+<script>
+/* Appearance: Auto / Light / Dark plus a Warm night tint. Runs before paint. */
+(function () {
+  var P = 'ltv_', r = document.documentElement, mq = matchMedia('(prefers-color-scheme: light)');
+  function get(k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(P + k, v); } catch (e) {} }
+  function apply() {
+    var t = get('theme'); if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t); else r.removeAttribute('data-theme');
+    if (get('warm') === 'on') r.setAttribute('data-warm', ''); else r.removeAttribute('data-warm');
+    var light = t === 'light' || (t !== 'dark' && mq.matches), m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', light ? '#f6f1e8' : '#15110d');
+    document.querySelectorAll('[data-theme-btn]').forEach(function (b) { b.setAttribute('aria-label', 'Appearance: ' + (t === 'light' ? 'Light' : t === 'dark' ? 'Dark' : 'Auto') + '. Activate to change.'); });
+    document.querySelectorAll('[data-warm-btn]').forEach(function (b) { b.setAttribute('aria-checked', get('warm') === 'on' ? 'true' : 'false'); });
+  }
+  apply(); mq.addEventListener && mq.addEventListener('change', apply);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-theme-btn],[data-warm-btn]'); if (!b) return;
+    if (b.hasAttribute('data-theme-btn')) { var t = get('theme'); set('theme', t === 'light' ? 'dark' : t === 'dark' ? 'auto' : 'light'); } else set('warm', get('warm') === 'on' ? 'off' : 'on');
+    apply();
+  });
+  document.addEventListener('DOMContentLoaded', apply);
+})();
+</script>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script src="config.js?v=1.0.0"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
+<style>
+:root{color-scheme:dark light;--bg:#15110d;--panel:#1d1813;--card:#262019;--line:#3a3027;--text:#f3ece2;--muted:#b3a593;--acc:#d9822b;--acc-text:#eda25a;--onacc:#1e1206;--ok:#6cbf7d;--bad:#e0705a;--hero:linear-gradient(160deg,#2a1d12 0%,#15110d 70%);--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:Georgia,'Iowan Old Style','Times New Roman',serif}
+@media (prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#f6f1e8;--panel:#eee6d8;--card:#fffaf2;--line:#dfd2bd;--text:#2a1f14;--muted:#6b5b48;--acc-text:#8a4a0d;--ok:#2c7a45;--bad:#b3452f;--hero:linear-gradient(160deg,#f7e3c6 0%,#f6f1e8 70%)}}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f1e8;--panel:#eee6d8;--card:#fffaf2;--line:#dfd2bd;--text:#2a1f14;--muted:#6b5b48;--acc-text:#8a4a0d;--ok:#2c7a45;--bad:#b3452f;--hero:linear-gradient(160deg,#f7e3c6 0%,#f6f1e8 70%)}
+:root[data-theme=dark]{color-scheme:dark}
+html[data-warm]::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;background:rgba(255,150,50,.16);mix-blend-mode:multiply}
+*{box-sizing:border-box}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--acc-text)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top img{height:32px;border-radius:8px}.top b{letter-spacing:.06em}.top nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}.top nav a{color:var(--muted);text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px;font-size:14px}.top nav a:hover{color:var(--text);background:var(--card)}
+.tbtn{display:inline-flex;align-items:center;gap:6px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:6px 11px;font:600 12px/1 var(--sans);cursor:pointer}.tbtn .tl,.tbtn .td{display:none}
+html[data-theme=light] .tbtn .ta,html[data-theme=dark] .tbtn .ta{display:none}html[data-theme=light] .tbtn .tl{display:inline}html[data-theme=dark] .tbtn .td{display:inline}.tbtn[aria-checked=true]{background:#f2a65a;border-color:#f2a65a;color:#2a1a08}
+.hero{background:var(--hero);padding:72px 20px 56px;border-bottom:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto}
+.hero h1{font:700 clamp(34px,6vw,60px)/1.05 var(--serif);margin:0 0 14px;max-width:16ch}
+.hero p{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:60ch;margin:0 0 24px}
+.kick{color:var(--acc-text);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin-bottom:10px}
+.btn{display:inline-block;background:var(--acc);color:var(--onacc);border:0;border-radius:10px;padding:11px 18px;font-weight:700;text-decoration:none;cursor:pointer}.btn.sec{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+section{padding:56px 20px;border-bottom:1px solid var(--line)}section h2{font:700 clamp(26px,4vw,36px)/1.15 var(--serif);margin:0 0 10px}section>.wrap>p.lead{color:var(--muted);max-width:62ch;margin:0 0 26px}
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:34px}.facts div{border-left:3px solid var(--acc);padding:2px 0 2px 12px}.facts b{display:block;font:700 30px/1.1 var(--serif)}.facts span{color:var(--muted);font-size:14px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.card h3{margin:8px 0 6px;font-size:19px}.card p{margin:0;color:var(--muted)}
+.card svg{width:44px;height:44px}.card .ic{fill:none;stroke:var(--acc-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.steps div{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.steps div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--onacc);font-weight:800;margin-bottom:8px}
+.arms{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+form.card{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}form .full{grid-column:1/-1}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}.f{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.f:focus{border-color:var(--acc);outline:0}
+#fmsg{min-height:1.5em;margin:0}.ok{color:var(--ok)}.err{color:var(--bad)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}details p{color:var(--muted);margin:8px 0 0}
+.demo{background:#5c3208;color:#fde7c8;text-align:center;font-size:13px;padding:6px 12px}
+footer{padding:28px 20px 40px;color:var(--muted);font-size:13px;text-align:center}.vfoot{margin-top:6px}
+[hidden]{display:none!important}
+@media (max-width:640px){.top nav{width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}.hero{padding-top:48px}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Preview mode: forms are not sent anywhere yet.</div>
+<header class="top"><img src="icon.svg" alt=""><b>LET THEM VILLAGE</b>
+<nav aria-label="Sections"><a href="#village">The village</a><a href="#visit">Visit</a><a href="#schools">Schools</a><a href="#support">Support</a><a href="#contact">Contact</a></nav>
+<button class="tbtn" data-theme-btn type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="ta">Auto</span><span class="tl">Light</span><span class="td">Dark</span></button><button class="tbtn" data-warm-btn type="button" role="switch" aria-checked="false"><span>Warm</span></button></header>
+
+<main>
+<div class="hero" data-area="home"><div class="wrap">
+<div class="kick">Domboshava · Zimbabwe</div>
+<h1>Let Them Cultural Village</h1>
+<p>A living village beside the Domboshava rock art: traditional huts from across Zimbabwe, music, food and stories, built so young people can carry the culture forward.</p>
+<div class="row"><a class="btn" href="#contact" data-kind="visit">Plan a visit</a><a class="btn sec" href="#support">Support the build</a></div>
+<div class="facts"><div><b>55</b><span>traditional hut designs</span></div><div><b>300</b><span>seat amphitheatre</span></div><div><b>200</b><span>seat restaurant</span></div><div><b>1</b><span>youth music studio</span></div></div>
+</div></div>
+
+<section id="village" data-area="huts"><div class="wrap">
+<h2>The village</h2><p class="lead">The village is being built in stages. Here is what it will hold.</p>
+<div class="cards">
+<div class="card" data-area="huts"><svg viewBox="0 0 48 48"><path class="ic" d="M6 24 24 8l18 16M10 22v18h28V22M20 40V30h8v10"/></svg><h3>The 55 huts</h3><p>Each hut follows a design from a different region and people of Zimbabwe, built with local builders and materials.</p></div>
+<div class="card" data-area="amphitheatre"><svg viewBox="0 0 48 48"><path class="ic" d="M6 36a18 12 0 0 1 36 0M12 36a12 7 0 0 1 24 0M18 36a6 3 0 0 1 12 0M4 40h40"/></svg><h3>Amphitheatre</h3><p>Three hundred seats under the open sky for mbira, dance, theatre and the Schools Arts Festival.</p></div>
+<div class="card" data-area="restaurant"><svg viewBox="0 0 48 48"><path class="ic" d="M14 6v14a4 4 0 0 0 8 0V6M18 6v36M32 42V6c4 2 6 8 6 14h-6"/></svg><h3>Restaurant</h3><p>Two hundred seats of traditional Zimbabwean food, cooked with produce from nearby farms.</p></div>
+<div class="card" data-area="studio"><svg viewBox="0 0 48 48"><path class="ic" d="M18 34V10l20-4v24M18 34a5 5 0 1 1-5-5 5 5 0 0 1 5 5zM38 30a5 5 0 1 1-5-5 5 5 0 0 1 5 5z"/></svg><h3>Music studio</h3><p>A recording studio where young musicians learn to record, produce and release their work.</p></div>
+<div class="card" data-area="rockart"><svg viewBox="0 0 48 48"><path class="ic" d="M4 40 16 18l8 10 6-8 14 20zM30 12a3 3 0 1 0 0-.1"/></svg><h3>Domboshava rock art</h3><p>The village sits by the granite caves of Domboshava, whose ancient paintings are a national monument.</p></div>
+<div class="card" data-area="programmes"><svg viewBox="0 0 48 48"><path class="ic" d="M4 18 24 8l20 10-20 10zM12 22v10c6 5 18 5 24 0V22M44 18v12"/></svg><h3>Schools &amp; programmes</h3><p>Day trips, workshops and exchanges that bring heritage lessons to life for school groups.</p></div>
+</div></div></section>
+
+<section id="visit" data-area="visit"><div class="wrap">
+<h2>Plan a visit</h2><p class="lead">Domboshava is about 30 km north-east of Harare. Opening dates are still being set, so tell us when you would like to come and we will reply by email.</p>
+<div class="steps"><div><b>Tell us when</b><p class="muted" style="margin:4px 0 0;color:var(--muted)">Use the form below with your date and group size.</p></div><div><b>We confirm</b><p style="margin:4px 0 0;color:var(--muted)">The team replies with times, prices and directions.</p></div><div><b>Come and stay a while</b><p style="margin:4px 0 0;color:var(--muted)">Walk the huts, eat, listen, and climb to the rock art.</p></div></div>
+</div></section>
+
+<section id="schools" data-area="programmes"><div class="wrap">
+<h2>For schools</h2><p class="lead">Teachers can book a heritage day: a guided walk through the huts, a music or craft workshop, and a visit to the rock art with a guide. Choose “School trip” in the form and tell us the class size.</p>
+<a class="btn" href="#contact" data-kind="school">Ask about a school trip</a>
+</div></section>
+
+<section id="support" data-area="support"><div class="wrap">
+<h2>Support the build</h2><p class="lead">The village is funded in two parts, so every kind of supporter has a clear place to help.</p>
+<div class="arms"><div class="card"><h3>Heritage trust</h3><p>The huts, the rock-art partnership and the school programmes: grants and gifts for culture and education.</p></div><div class="card"><h3>Hospitality enterprise</h3><p>The restaurant, amphitheatre and visitor services: the business that keeps the village running for good.</p></div></div>
+<div class="row" style="margin-top:20px"><a class="btn" href="#contact" data-kind="partner">Talk to us about funding</a><a class="btn sec" href="#contact" data-kind="volunteer">Volunteer</a></div>
+</div></section>
+
+<section id="contact" data-area="visit"><div class="wrap">
+<h2>Contact us</h2><p class="lead">Visits, school trips, events, partnerships: one form for all of it. Please leave out web links; they are blocked to stop spam.</p>
+<form class="card" id="ef" novalidate>
+<div><label for="nm">Your name</label><input class="f" id="nm" maxlength="120" autocomplete="name" required></div>
+<div><label for="em">Email</label><input class="f" id="em" type="email" maxlength="200" autocomplete="email" required></div>
+<div><label for="kd">What is it about?</label><select class="f" id="kd"><option value="visit">A visit</option><option value="school">A school trip</option><option value="booking">A group booking</option><option value="event">An event or hire</option><option value="partner">Partnering or funding</option><option value="volunteer">Volunteering</option><option value="other">Something else</option></select></div>
+<div><label for="gs">Group size (optional)</label><input class="f" id="gs" type="number" min="1" max="2000" inputmode="numeric"></div>
+<div><label for="dt">Preferred date (optional)</label><input class="f" id="dt" type="date"></div>
+<div><label for="co">Country (optional)</label><input class="f" id="co" maxlength="60" autocomplete="country-name"></div>
+<div class="full"><label for="ms">Message</label><textarea class="f" id="ms" rows="5" maxlength="2000" required></textarea></div>
+<div class="full row"><button class="btn" type="submit" id="sb">Send</button><p id="fmsg" role="status" aria-live="polite"></p></div>
+<p class="full" style="margin:0;font-size:13px;color:var(--muted)">Only the village team can read what you send. We use it to reply to you and nothing else.</p>
+</form>
+<details><summary>Do you have opening hours and prices yet?</summary><p>Not yet. The village is being built; send a message and we will tell you as soon as dates are set.</p></details>
+<details><summary>Can I give money online?</summary><p>Not on this site yet. Choose “Partnering or funding” in the form and the team will reply with the right way to give.</p></details>
+<details><summary>What does this site record?</summary><p>Which parts of the page are viewed, the language of your browser and the country of your time zone, with a random device number. No IP address, no cookies for advertising, and nothing at all if your browser sends “Do Not Track”.</p></details>
+</div></section>
+</main>
+<footer>Let Them Cultural Village · Domboshava, Zimbabwe<div class="vfoot">Let Them Village v<span id="ver"></span></div></footer>
+
+<script>
+(() => {
+'use strict';
+const cfg = window.LTV_CONFIG || {}, $ = s => document.querySelector(s);
+const ver = (document.querySelector('meta[name=app-version]') || {}).content || ''; $('#ver').textContent = ver;
+const DEMO = !cfg.supabaseUrl || !cfg.supabaseKey; if (DEMO) $('#demo').hidden = false;
+const store = { get: k => { try { return localStorage.getItem('ltv_' + k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('ltv_' + k, v); } catch (e) {} } };
+let dev = store.get('device'); if (!dev || !/^[A-Za-z0-9_-]{8,64}$/.test(dev)) { dev = 'd' + Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 20); store.set('device', dev); }
+const noTrack = navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true || cfg.track === false;
+/* Country and city from the time zone only: no IP lookup, no outside service. */
+const TZ = { 'Africa/Harare': ['Zimbabwe', 'Harare'], 'Africa/Johannesburg': ['South Africa', 'Johannesburg'], 'Africa/Gaborone': ['Botswana', 'Gaborone'], 'Africa/Lusaka': ['Zambia', 'Lusaka'], 'Africa/Maputo': ['Mozambique', 'Maputo'], 'Africa/Blantyre': ['Malawi', 'Blantyre'], 'Africa/Nairobi': ['Kenya', 'Nairobi'], 'Africa/Lagos': ['Nigeria', 'Lagos'], 'Europe/London': ['United Kingdom', 'London'], 'Europe/Berlin': ['Germany', 'Berlin'], 'Europe/Paris': ['France', 'Paris'], 'Europe/Amsterdam': ['Netherlands', 'Amsterdam'], 'America/New_York': ['United States', 'New York'], 'America/Chicago': ['United States', 'Chicago'], 'America/Los_Angeles': ['United States', 'Los Angeles'], 'America/Toronto': ['Canada', 'Toronto'], 'Australia/Sydney': ['Australia', 'Sydney'], 'Asia/Dubai': ['United Arab Emirates', 'Dubai'] };
+const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(), geo = TZ[tz] || [null, null];
+const lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+let sb = null;
+function client() {
+  if (DEMO || !window.supabase) return null;
+  return sb || (sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, { auth: { storageKey: 'ltv_public_auth', persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }));
+}
+const seen = new Set();
+function track(area) {
+  if (noTrack || seen.has(area)) return; seen.add(area);
+  if (DEMO) return; const go = () => { const c = client(); if (c) c.rpc('ltv_track', { p_device: dev, p_area: area, p_lang: lang, p_country: geo[0], p_city: geo[1] }).then(() => {}, () => {}); };
+  window.supabase ? go() : window.addEventListener('load', go, { once: true });
+}
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { track(e.target.dataset.area); io.unobserve(e.target); } }), { threshold: .35 }) : null;
+document.querySelectorAll('[data-area]').forEach(el => io ? io.observe(el) : track(el.dataset.area));
+document.querySelectorAll('[data-kind]').forEach(a => a.addEventListener('click', () => { $('#kd').value = a.dataset.kind; setTimeout(() => $('#nm').focus({ preventScroll: true }), 400); }));
+if (geo[0]) $('#co').value = geo[0];
+const say = (t, ok) => { const m = $('#fmsg'); m.className = ok ? 'ok' : 'err'; m.textContent = t; };
+$('#ef').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = { name: $('#nm').value.trim(), email: $('#em').value.trim(), kind: $('#kd').value, msg: $('#ms').value.trim(), size: $('#gs').value ? Math.round(+$('#gs').value) : null, date: $('#dt').value || null, country: $('#co').value.trim() || null };
+  if (!v.name) return say('Please add your name.'); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return say('Please check your email address.');
+  if (!v.msg) return say('Please write a short message.'); if (/(https?:\/\/|www\.)/i.test(v.msg)) return say('Please remove web links from the message.');
+  if (v.size != null && !(v.size >= 1 && v.size <= 2000)) return say('Group size should be between 1 and 2000.');
+  const b = $('#sb'); b.disabled = true;
+  try {
+    if (DEMO) { say('Preview mode: your message was not sent. It will work once the site is connected.', true); return; }
+    const c = client(); if (!c) throw new Error('offline');
+    const { data, error } = await c.rpc('ltv_enquire', { p_device: dev, p_name: v.name, p_email: v.email, p_kind: v.kind, p_message: v.msg, p_group_size: v.size, p_date: v.date, p_country: v.country });
+    if (error) throw error;
+    if (data && data.ok) { say('Thank you. The team will reply to ' + v.email + '.', true); $('#ef').reset(); if (geo[0]) $('#co').value = geo[0]; }
+    else say(data && data.why === 'slow_down' ? 'You have sent several messages already. Please try again in an hour.' : data && data.why === 'links' ? 'Please remove web links from the message.' : 'Something in the form was not accepted. Please check it and try again.');
+  } catch (err) { say('Could not send right now. Check your connection and try again.'); }
+  finally { b.disabled = false; }
+});
+})();
+</script>
+</body>
+</html>
