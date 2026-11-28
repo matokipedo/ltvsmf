@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.3 (2026-11-28)
+- Autofit for legibility: body, headings and notes scale with clamp(); text columns use the full width; the Regions bars are taller, fill the width, show their counts and wrap long names.
+- Drill-down to the source on every chart, with breadcrumbs back and a Close button. Capital stack: tap a bar segment, its number or the key under the bar → arm → funder (amount counted, ticket, strings, why it fits, watch out) → source (research lists, link and when it was checked). Ticket sizes: tap a funder. Regions: tap a region → its funders → funder → source.
+- Bar labels never truncate silently: each segment shows its number (and its name when it fits) with a tooltip, and a numbered key under the bar gives every full name and amount.
+
 ## 1.1.2 (2026-11-28)
 - Matokipedo branding footer ("Live infrastructure monitoring by Matokipedo" with the avatar) under the version footer on every screen, from the shared `mk-brand.js` snippet; it takes the footer's own colour in every theme.
 - Public site (`site/`) 1.0.1: the same branding footer.

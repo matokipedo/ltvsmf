@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="app-version" content="1.1.2">
+<meta name="app-version" content="1.1.3">
 <title>Let Them Village · funders</title>
 <meta name="description" content="Funders for the Let Them Cultural Village build at Domboshava, Zimbabwe: capital stack, ticket sizes and the full list.">
 <meta name="theme-color" content="#15110d">
@@ -36,7 +36,7 @@
   Shared page for contributors. <html data-public> hides the internal notes (Straight talk, readiness,
   flags and list provenance). Remove data-public to show everything, as in the private dashboard.
 -->
-<script src="data.js?v=1.1.2"></script>
+<script src="data.js?v=1.1.3"></script>
 <script src="vendor/d3-7.9.0.min.js"></script>
 <style>
 /* House back-office template (triberabo / mdfbo): same tokens, header, underlined tabs, tiles, cards and footer.
@@ -50,7 +50,7 @@ html[data-warm]::after{content:"";position:fixed;inset:0;pointer-events:none;z-i
 @media print{html[data-warm]::after{display:none}}
 html[data-public] .internal{display:none!important}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:400 clamp(14px,.35vw + 13px,15.5px)/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font:400 clamp(15px,.45vw + 13px,17.5px)/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}a{color:var(--acc-text)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
 .tbtn{display:inline-flex;align-items:center;gap:6px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:6px 11px;font:600 12px/1 var(--sans);cursor:pointer}
@@ -70,9 +70,9 @@ main{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,22px) clamp(12px,3vw,
 .lt-sec{display:grid;gap:14px;min-width:0}
 .lt-tab>.lt-sec+.lt-sec,.lt-tab>*+*{margin-top:18px}
 .lt-title{font:700 clamp(22px,3.6vw,34px)/1.15 var(--serif);margin:0;text-wrap:balance}
-.lt-lede{color:var(--muted);max-width:70ch;margin:0}
-.lt-h2{font-size:15px;font-weight:700;margin:4px 0 0}
-.lt-note{color:var(--muted);font-size:13px;margin:0;max-width:78ch}
+.lt-lede{color:var(--muted);margin:0;font-size:clamp(15px,.6vw + 13px,19px)}
+.lt-h2{font-size:clamp(16px,.8vw + 13px,21px);font-weight:700;margin:4px 0 0}
+.lt-note{color:var(--muted);font-size:clamp(13px,.35vw + 12px,15.5px);margin:0}
 .card,.lt-lane,.lt-warn,.lt-cf,.lt-health,.lt-talk{background:var(--panel);border:1px solid var(--line);border-radius:12px}
 /* key-number tiles (BO .kt) */
 .lt-kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
@@ -108,9 +108,9 @@ main{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,22px) clamp(12px,3vw,
 .lt-lane{padding:16px;display:grid;gap:10px;min-width:0}
 .lt-lane h3{margin:0;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 .lt-lane h3 span{font-size:12px;font-weight:400;color:var(--muted)}
-.lt-bar{position:relative;height:clamp(30px,5vw,40px);border-radius:8px;display:flex;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.lt-bar{position:relative;height:clamp(34px,5vw,46px);border-radius:8px;display:flex;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .lt-tgt{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--text)}
-.lt-sgm{flex:none;height:100%;border-right:1px solid var(--bg);display:flex;align-items:center;padding:0 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1e1206;font-weight:600}
+.lt-sgm{flex:none;height:100%;border-right:1px solid var(--bg);display:flex;align-items:center;padding:0 4px;font-size:clamp(11px,.4vw + 10px,13px);white-space:nowrap;overflow:hidden;color:#1e1206;font-weight:700;min-width:0}
 .lt-sgm.rep{background:repeating-linear-gradient(45deg,var(--a-ent) 0 10px,color-mix(in srgb,var(--a-ent) 70%,#fff) 10px 20px);color:#fff}
 .lt-sum{font-variant-numeric:tabular-nums}.lt-sum b{white-space:nowrap}
 .lt-chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -150,11 +150,32 @@ main{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,22px) clamp(12px,3vw,
 .lt-meta{grid-column:1/-1;font-size:12px;color:var(--muted)}.lt-meta a{overflow-wrap:anywhere}
 .lt-flags{display:grid;gap:10px}
 .lt-cf{padding:12px 14px;display:grid;gap:4px}.lt-cf.hot{border-color:var(--bad)}
-.lt-reg{display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
-.lt-rrow{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 2.5em;gap:10px;align-items:center}
-.lt-rbar{height:10px;background:var(--card);border-radius:5px;overflow:hidden;display:flex}
-.lt-rbar span{height:100%}
-.lt-rrow b{text-align:right;font-variant-numeric:tabular-nums}
+.lt-reg{display:grid;gap:clamp(10px,1.4vw,16px);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(12px,2vw,22px)}
+.lt-rrow{display:grid;grid-template-columns:minmax(7em,clamp(110px,22%,220px)) minmax(0,1fr) auto;gap:clamp(8px,1.4vw,16px);align-items:center;width:100%;background:none;border:0;padding:4px 0;color:var(--text);text-align:left;cursor:pointer;font-size:clamp(14px,.5vw + 12px,17px)}
+.lt-rrow:hover .lt-rname{color:var(--acc-text);text-decoration:underline dotted;text-underline-offset:3px}
+.lt-rname{font-weight:600;overflow-wrap:anywhere}
+.lt-rbar{height:clamp(22px,3vw,32px);background:var(--card);border-radius:6px;overflow:hidden;display:flex}
+.lt-rbar span{height:100%;display:flex;align-items:center;justify-content:center;font-size:clamp(11px,.4vw + 10px,14px);font-weight:700;color:#1e1206;min-width:0;overflow:hidden}
+.lt-rrow b{text-align:right;font-variant-numeric:tabular-nums;font-size:clamp(16px,1vw + 12px,22px)}
+.lt-legend{font-size:clamp(12px,.3vw + 11px,14px)}.lt-legend i{width:10px;height:10px}
+/* drill-down to the source: breadcrumbs + panel, used under every chart */
+.lt-drill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(12px,2vw,20px);display:grid;gap:12px}
+.lt-drill[hidden]{display:none}
+.lt-crumbs{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:clamp(13px,.3vw + 12px,15px);color:var(--muted)}
+.lt-crumbs button{background:none;border:0;padding:2px 0;color:var(--acc-text);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.lt-crumbs b{color:var(--text)}
+.lt-dtab{width:100%;border-collapse:collapse}.lt-dtab th,.lt-dtab td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.lt-dtab th{font-size:12px;color:var(--muted);font-weight:600}.lt-dtab .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lt-dtab button,.lt-link{background:none;border:0;padding:0;color:var(--text);font-weight:600;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:3px}
+.lt-dtab button:hover,.lt-link:hover{color:var(--acc-text)}
+.lt-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.lt-facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.lt-facts small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lt-dw{overflow-x:auto}
+.lt-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:4px 16px;font-size:clamp(12px,.3vw + 11px,14px)}
+.lt-key button{display:flex;gap:8px;align-items:baseline;background:none;border:0;padding:3px 0;color:var(--text);text-align:left;cursor:pointer}
+.lt-key button:hover span{color:var(--acc-text);text-decoration:underline dotted}
+.lt-key i{font-style:normal;font-weight:800;font-size:11px;flex:none;min-width:1.6em;height:1.6em;border-radius:50%;display:inline-grid;place-items:center;color:#1e1206}
+.lt-key em{font-style:normal;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lt-sgm{cursor:pointer;justify-content:center}.lt-sgm:hover{filter:brightness(1.12)}
 .lt-foot summary{cursor:pointer;font-weight:600}
 @media (max-width:700px){.lt-row summary{grid-template-columns:1.6em minmax(0,1fr) auto}.lt-row .lt-tk,.lt-row .lt-dl{grid-column:2/-1}.lt-body{padding-left:0}.lt-talk>div+div{border-left:0;border-top:1px solid var(--line)}.lt-hrow{grid-template-columns:1fr}}
 @media print{nav,.hdr .tbtn,.lt-ctrls,.lt-filters{display:none}.hdr{position:static}.lt-tab{break-before:page}}
@@ -162,7 +183,7 @@ main{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,22px) clamp(12px,3vw,
 </style>
 </head>
 <body>
-<header class="hdr"><img src="icon.svg" alt=""><b>LET THEM VILLAGE</b><span class="tag">funders v1.1.2</span><span class="sp"></span>
+<header class="hdr"><img src="icon.svg" alt=""><b>LET THEM VILLAGE</b><span class="tag">funders v1.1.3</span><span class="sp"></span>
 <button class="tbtn" data-theme-btn type="button" title="Appearance: Auto / Light / Dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="ta">Auto</span><span class="tl">Light</span><span class="td">Dark</span></button><button class="tbtn" data-warm-btn type="button" role="switch" aria-checked="false" title="Warm night tint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Warm</span></button></header>
 <nav role="tablist" aria-label="Sections">
   <button type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button>
@@ -212,7 +233,7 @@ main{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,22px) clamp(12px,3vw,
 
   <section class="lt-tab lt-sec" id="stack" hidden>
     <h2 class="lt-h2">Two-arm capital stack against US$1.2M</h2>
-    <p class="lt-note">Grantors rarely pay for a commercial build, so the plan splits the budget. The heritage trust (Let Them Trust) asks grant-makers for US$150K–$400K for the amphitheatre, recording studio, conservation trails and festival infrastructure. The hospitality enterprise raises the rest for the 55 huts and the restaurant through CANEX and impact investors. Tap funders to add or drop them.</p>
+    <p class="lt-note">Grantors rarely pay for a commercial build, so the plan splits the budget. The heritage trust (Let Them Trust) asks grant-makers for US$150K–$400K for the amphitheatre, recording studio, conservation trails and festival infrastructure. The hospitality enterprise raises the rest for the 55 huts and the restaurant through CANEX and impact investors. Tap the funders under a bar to add or drop them; tap a bar segment, a number or a name to drill down to the funder and its source.</p>
     <div class="lt-ctrls">
       <label for="lt-split">Heritage arm target <input class="lt-range" id="lt-split" type="range" min="150000" max="400000" step="10000" value="300000"> <b data-draw="splitval">—</b></label>
       <div class="lt-seg" role="radiogroup" aria-label="Amount to count">
@@ -221,6 +242,7 @@ main{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,22px) clamp(12px,3vw,
       </div>
     </div>
     <div data-draw="stack" style="display:grid;gap:14px;min-height:320px"></div>
+    <div class="lt-drill" id="drill-stack" hidden aria-live="polite"></div>
     <p class="lt-note">Ceilings are each funder's stated maximum, not a likely award. Funders with no stated amount are listed but add nothing. Prince Claus euros are counted roughly 1:1.</p>
   </section>
 
@@ -229,7 +251,8 @@ main{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,22px) clamp(12px,3vw,
       <h2 class="lt-h2">Ticket sizes: most grants sit under US$100K</h2>
       <div class="lt-legend" aria-hidden="true"><span><i style="background:var(--a-her)"></i>Heritage trust</span><span><i style="background:var(--a-ent)"></i>Hospitality enterprise</span><span><i style="background:var(--a-pro)"></i>Programmes</span><span><i style="background:var(--a-both)"></i>Both arms</span></div>
       <div class="lt-fig" data-draw="tickets"></div>
-      <p class="lt-note">Log scale, from each funder's floor to its ceiling. A single dot means only a ceiling or a fixed amount was given. Funders with no figure are left out.</p>
+      <div class="lt-drill" id="drill-funders" hidden aria-live="polite"></div>
+      <p class="lt-note">Log scale, from each funder's floor to its ceiling. A single dot means only a ceiling or a fixed amount was given. Funders with no figure are left out. Tap a funder to see its details and source.</p>
     </div>
     <div class="lt-sec" id="lt-funders">
       <h2 class="lt-h2">All funders, best fit first</h2>
@@ -248,8 +271,9 @@ main{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,22px) clamp(12px,3vw,
     <h2 class="lt-h2">Where the money comes from</h2>
     <p class="lt-note">Funders grouped by where they fund, coloured by which arm they'd pay for. Zimbabwe-based offices (embassies, UNDP, the Culture Fund) are the quickest to reach in person from Harare.</p>
     <div class="lt-reg" data-draw="regions" style="min-height:160px"></div>
+    <div class="lt-drill" id="drill-regions" hidden aria-live="polite"></div>
     <div class="lt-legend" aria-hidden="true"><span><i style="background:var(--a-her)"></i>Heritage trust</span><span><i style="background:var(--a-ent)"></i>Hospitality enterprise</span><span><i style="background:var(--a-pro)"></i>Programmes</span><span><i style="background:var(--a-both)"></i>Both arms</span></div>
-    <p class="lt-note">A map isn't useful here: most funders are global or pan-African rather than tied to a place.</p>
+    <p class="lt-note">Tap a region to list its funders, then a funder to see its source. A map isn't useful here: most funders are global or pan-African rather than tied to a place.</p>
   </section>
 
   <section class="lt-tab lt-sec internal" id="flags" hidden>
@@ -273,7 +297,7 @@ main{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,22px) clamp(12px,3vw,
   </section>
 </div>
 </main>
-<footer class="vfoot">Let Them Village funders v1.1.2 · data merged Nov 28, 2026 · Let Them Cultural Village, Domboshava</footer>
+<footer class="vfoot">Let Them Village funders v1.1.3 · data merged Nov 28, 2026 · Let Them Cultural Village, Domboshava</footer>
 
 <script>
 (() => {
@@ -327,8 +351,17 @@ dash.draw('stack', (el) => {
       if (!v) return; sum += v; segs.push({ r, v });
     });
     const repAmt = rep ? Math.max(0, L.target - sum) : 0, denom = Math.max(L.target, sum + repAmt);
-    segs.forEach(({ r, v }) => { const g = mk('div', 'lt-sgm', short(r.name) + ' ' + money(v)); g.style.width = (100 * v / denom) + '%'; g.style.background = ARMC[r.arm]; g.style.color = ARMT[r.arm]; g.title = r.name + ': ' + money(v); bar.append(g); });
-    if (repAmt > 0) { const g = mk('div', 'lt-sgm rep', 'CANEX + impact investors (repayable) ' + money(repAmt)); g.style.width = (100 * repAmt / denom) + '%'; bar.append(g); }
+    const items = segs.map(({ r, v }) => ({ r, v, label: short(r.name), color: ARMC[r.arm], ink: ARMT[r.arm] }));
+    if (repAmt > 0) items.push({ r: rep, v: repAmt, label: 'CANEX + impact investors (repayable)', color: 'var(--a-ent)', ink: '#fff', rep: true });
+    const armStep = { t: 'arm', key: L.key, label: L.title, rows: items.map((it) => ({ id: it.r.id, v: it.v, label: it.label })) };
+    const open = (it) => drill('stack', [armStep, { t: 'funder', id: it.r.id, amount: it.v }]);
+    items.forEach((it, n) => {
+      const pct = 100 * it.v / denom, g = mk('div', 'lt-sgm' + (it.rep ? ' rep' : ''), pct >= 22 ? (n + 1) + ' ' + it.label + ' ' + money(it.v) : pct >= 3 ? String(n + 1) : '');
+      g.style.width = pct + '%'; if (!it.rep) { g.style.background = it.color; g.style.color = it.ink; }
+      g.title = (n + 1) + '. ' + it.r.name + ': ' + money(it.v) + (it.rep ? ' (repayable)' : ''); g.setAttribute('role', 'button'); g.tabIndex = 0;
+      g.addEventListener('click', () => open(it)); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(it); } });
+      bar.append(g);
+    });
     if (denom > L.target) { const tm = mk('div', 'lt-tgt'); tm.style.left = (100 * L.target / denom) + '%'; bar.append(tm); }
     const covered = Math.min(L.target, sum + repAmt), gap = L.target - covered, over = Math.max(0, sum - L.target);
     bar.setAttribute('aria-label', L.title + ': ' + money(covered) + ' of ' + money(L.target) + ' covered'); box.append(bar);
@@ -339,6 +372,8 @@ dash.draw('stack', (el) => {
     if (over > 0) t.append(' · ', mk('b', null, money(over)), ' past the target (black line), counting ceilings');
     if (L.target < L.range[0] || L.target > L.range[1]) t.append(" · outside the plan's " + money(L.range[0]) + '–' + money(L.range[1]) + ' range');
     box.append(t);
+    if (items.length) { const key = mk('div', 'lt-key'); items.forEach((it, n) => { const b = mk('button'); b.type = 'button'; const dot = mk('i', null, String(n + 1)); dot.style.background = it.color; dot.style.color = it.ink; b.append(dot, mk('span', null, it.label), mk('em', null, money(it.v))); b.addEventListener('click', () => open(it)); key.append(b); }); box.append(key); }
+    const more = mk('button', 'lt-link', 'Open ' + L.title.toLowerCase() + ' in detail ›'); more.type = 'button'; more.addEventListener('click', () => drill('stack', [armStep])); box.append(more);
     if (unknown.length) box.append(mk('p', 'lt-note', 'Selected with no stated amount: ' + unknown.join(', ') + '.'));
     const chips = mk('div', 'lt-chips');
     L.pool.slice().sort((a, b) => a.rank - b.rank).forEach((r) => {
@@ -367,7 +402,8 @@ dash.draw('tickets', (el) => {
   g.append('text').attr('x', (d) => x(d.hi) + 12).attr('dy', '0.35em').text((d) => money(d.hi));
   g.append('rect').attr('x', 0).attr('y', -rh / 2).attr('width', W).attr('height', rh).attr('fill', 'transparent')
     .on('pointermove', (ev, d) => { tip.hidden = false; tip.replaceChildren(mk('b', null, d.name), mk('div', null, d.ticket), mk('div', null, d.arm + ' · ' + d.kind)); const [px, py] = d3.pointer(ev, el); tip.style.left = Math.max(0, Math.min(px + 12, W - 270)) + 'px'; tip.style.top = (py + 14) + 'px'; })
-    .on('pointerleave', () => { tip.hidden = true; });
+    .on('pointerleave', () => { tip.hidden = true; })
+    .style('cursor', 'pointer').on('click', (ev, d) => drill('funders', [{ t: 'funder', id: d.id }]));
   el.replaceChildren(svg.node(), tip);
 });
 
@@ -427,9 +463,10 @@ dash.draw('top5', (el) => {
 dash.draw('regions', (el) => {
   const data = dash.data('byscope').data, max = d3.max(data, (d) => d.total) || 1;
   el.replaceChildren(...data.map((d) => {
-    const row = mk('div', 'lt-rrow'), bar = mk('div', 'lt-rbar'); bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', d.scope + ': ' + d.total + ' funders');
-    [['heritage', 'Heritage trust'], ['enterprise', 'Hospitality enterprise'], ['programmes', 'Programmes'], ['both', 'Both arms']].forEach(([k, arm]) => { if (!d[k]) return; const sp = mk('span'); sp.style.width = (100 * d[k] / max) + '%'; sp.style.background = ARMC[arm]; sp.title = arm + ': ' + d[k]; bar.append(sp); });
-    row.append(mk('span', null, d.scope), bar, mk('b', null, String(d.total))); return row;
+    const row = mk('button', 'lt-rrow'), bar = mk('div', 'lt-rbar'); row.type = 'button'; row.setAttribute('aria-label', d.scope + ': ' + d.total + ' funders. Open the list.');
+    [['heritage', 'Heritage trust'], ['enterprise', 'Hospitality enterprise'], ['programmes', 'Programmes'], ['both', 'Both arms']].forEach(([k, arm]) => { if (!d[k]) return; const sp = mk('span', null, String(d[k])); sp.style.width = (100 * d[k] / max) + '%'; sp.style.background = ARMC[arm]; sp.style.color = ARMT[arm]; sp.title = arm + ': ' + d[k]; bar.append(sp); });
+    row.append(mk('span', 'lt-rname', d.scope), bar, mk('b', null, String(d.total)));
+    row.addEventListener('click', () => drill('regions', [{ t: 'region', key: d.scope }])); return row;
   }));
 });
 
@@ -439,6 +476,55 @@ document.querySelectorAll('input[name=lt-mode]').forEach((i) => i.addEventListen
 const bind = (sel, key, num) => { const e = document.querySelector(sel); if (e) e.addEventListener('input', () => { st[key] = num ? +e.value : e.value; dash.draw('list'); dash.draw('shown'); }); };
 bind('#lt-q', 'q'); bind('#lt-arm', 'arm'); bind('#lt-str', 'str', true); bind('#lt-dt', 'dt');
 window.addEventListener('beforeprint', () => document.querySelectorAll('.lt-row').forEach((d) => { d.open = true; }));
+
+/* ---- drill-down to the source: chart -> group -> funder -> evidence, with breadcrumbs back ---- */
+const DR = {};
+const fund = (id) => dash.data('funders').data.find((r) => r.id === id);
+const fact = (k, v) => { const d = mk('div'); d.append(mk('small', null, k), mk('span', null, v == null || v === '' ? '—' : String(v))); return d; };
+const stepLabel = (s) => s.t === 'arm' ? s.label : s.t === 'region' ? s.key : s.t === 'funder' ? short((fund(s.id) || { name: s.id }).name) : 'Source';
+function fundTable(tab, path, rows, col, carry) {
+  const w = mk('div', 'lt-dw'), t = mk('table', 'lt-dtab'), hd = mk('tr');
+  ['#', 'Funder', col, 'Strings', 'Arm'].forEach((h, i) => { const th = mk('th', i === 2 ? 'num' : null, h); hd.append(th); });
+  const tb = mk('tbody'); t.append(mk('thead'), tb); t.firstChild.append(hd);
+  rows.forEach((x, n) => { const r = fund(x.id); if (!r) return; const tr = mk('tr'), b = mk('button', null, x.label || short(r.name)); b.type = 'button';
+    b.addEventListener('click', () => drill(tab, path.concat({ t: 'funder', id: r.id, amount: carry ? x.v : undefined })));
+    const nm = mk('td'); nm.append(b);
+    tr.append(mk('td', null, String(n + 1)), nm, mk('td', 'num', x.v != null ? money(x.v) : r.ticket), mk('td', null, r.stringsLabel), mk('td', null, r.arm)); tb.append(tr); });
+  w.append(t); return w;
+}
+function stepBody(tab, path) {
+  const s = path[path.length - 1], box = mk('div'); box.style.cssText = 'display:grid;gap:12px';
+  if (s.t === 'arm') { box.append(mk('p', 'lt-note', 'Funders counted in this lane, largest first. Tap one to see why it is here and where the figure comes from.'), fundTable(tab, path, s.rows.slice().sort((a, b) => b.v - a.v), 'Counted', true)); }
+  else if (s.t === 'region') { const rows = dash.data('funders').data.filter((r) => r.scope === s.key).sort((a, b) => a.rank - b.rank).map((r) => ({ id: r.id, v: r.max != null ? +r.max : null }));
+    box.append(mk('p', 'lt-note', rows.length + ' funders fund in ' + s.key + '. Tap one for details and its source.'), fundTable(tab, path, rows, 'Up to')); }
+  else if (s.t === 'funder') { const r = fund(s.id); if (!r) return box;
+    const f = mk('div', 'lt-facts'); if (s.amount != null) f.append(fact('Counted here', money(s.amount)));
+    f.append(fact('Ticket', r.ticket), fact('Kind', r.kind + (r.repayable ? ' (repayable)' : '')), fact('Strings', r.stringsLabel), fact('Arm', r.arm), fact('Deadline', r.deadline), fact('Fit rank', '#' + r.rank + ' of ' + dash.data('funders').data.length));
+    const why = mk('p'); why.append(mk('b', null, 'Why it fits: '), r.pros); const con = mk('p'); con.append(mk('b', null, 'Watch out: '), r.cons);
+    const go = mk('button', 'lt-link', 'See the source ›'); go.type = 'button'; go.addEventListener('click', () => drill(tab, path.concat({ t: 'evidence', id: r.id })));
+    box.append(mk('h3', 'lt-h2', r.name), f, why, con, go); }
+  else if (s.t === 'evidence') { const r = fund(s.id); if (!r) return box;
+    const f = mk('div', 'lt-facts'); f.append(fact('Research lists', 'List ' + r.lists + ' (lists A, B and C were merged on Nov 28, 2026)'), fact('Link checked', r.linkStatus));
+    const src = mk('p'); src.append(mk('b', null, 'Source: '));
+    if (safeUrl(r.link)) { const a = mk('a', null, r.link); a.href = r.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.overflowWrap = 'anywhere'; src.append(a); } else src.append('none recorded');
+    const cite = mk('p', 'lt-note', 'Citation: the figures come from the funder\'s own page above as summarised in list ' + r.lists + '; the lists did not keep separate page citations.');
+    box.append(mk('h3', 'lt-h2', 'Source for ' + r.name), f, src, cite);
+    if (r.flag) box.append(mk('p', 'lt-flag internal', r.flag)); }
+  return box;
+}
+function drill(tab, path) {
+  DR[tab] = path; const box = document.getElementById('drill-' + tab); if (!box) return;
+  if (!path.length) { box.hidden = true; box.replaceChildren(); return; }
+  box.hidden = false;
+  const root = { stack: 'Capital stack', funders: 'Ticket sizes', regions: 'Regions' }[tab];
+  const crumbs = mk('nav', 'lt-crumbs'); crumbs.setAttribute('aria-label', 'Drill-down path');
+  const steps = [root].concat(path.map(stepLabel));
+  steps.forEach((label, i) => { if (i) crumbs.append(' › '); if (i === steps.length - 1) crumbs.append(mk('b', null, label)); else { const b = mk('button', null, label); b.type = 'button'; b.addEventListener('click', () => drill(tab, path.slice(0, i))); crumbs.append(b); } });
+  const close = mk('button', 'lt-link', 'Close ✕'); close.type = 'button'; close.addEventListener('click', () => drill(tab, []));
+  const head = mk('div'); head.style.cssText = 'display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap'; head.append(crumbs, close);
+  box.replaceChildren(head, stepBody(tab, path));
+  box.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
 
 const TABS = ['overview', 'stack', 'funders', 'regions'].concat(pub ? [] : ['flags']);
 const openTab = (name) => {
